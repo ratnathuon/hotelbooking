@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
         $accounts = [
             [
                 'name' => 'Admin User',
-                'email' => 'admin@example.com',
+                'email' => 'ratnathuon@gmail.com',
                 'role' => UserRole::Admin,
             ],
             [
@@ -31,8 +31,8 @@ class DatabaseSeeder extends Seeder
                 'role' => UserRole::Owner,
             ],
             [
-                'name' => 'Test User',
-                'email' => 'test@example.com',
+                'name' => 'Standard User',
+                'email' => 'moysivelang@gmail.com',
                 'role' => UserRole::User,
             ],
         ];

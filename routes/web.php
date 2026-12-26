@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Backend\BookingController as BackendBookingController;
 use App\Http\Controllers\Backend\RoomTypeController;
+use App\Http\Controllers\Backend\SentEmailController;
 use App\Http\Controllers\Backend\ServiceController;
 use App\Http\Controllers\Backend\UserController;
 use App\Http\Controllers\CategoryController;
@@ -56,6 +57,9 @@ Route::group([
     Route::get('backend/bookings/{booking}/decision/{status}', [BackendBookingController::class, 'emailAction'])
         ->middleware('signed')
         ->name('backend.bookings.email_action');
+    Route::get('backend/emails', [SentEmailController::class, 'index'])->name('backend.emails.index');
+    Route::get('backend/emails/{sentEmail}/preview', [SentEmailController::class, 'preview'])->name('backend.emails.preview');
+    Route::delete('backend/emails', [SentEmailController::class, 'clear'])->name('backend.emails.clear');
 });
 
 Route::group([

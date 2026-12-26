@@ -109,7 +109,7 @@ test('admin role can access all backend routes and update user roles', function 
 test('database seeder creates admin, owner, and user accounts', function () {
     $this->seed(DatabaseSeeder::class);
 
-    expect(User::where('email', 'admin@example.com')->first()?->role)->toBe(UserRole::Admin)
+    expect(User::where('email', 'ratnathuon@gmail.com')->first()?->role)->toBe(UserRole::Admin)
         ->and(User::where('email', 'owner@example.com')->first()?->role)->toBe(UserRole::Owner)
-        ->and(User::where('email', 'test@example.com')->first()?->role)->toBe(UserRole::User);
+        ->and(User::where('email', 'moysivelang@gmail.com')->first()?->role)->toBe(UserRole::User);
 });

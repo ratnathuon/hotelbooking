@@ -8,6 +8,7 @@ use App\Mail\OwnerBookingActionMail;
 use App\Models\Booking;
 use App\Models\Room;
 use App\Models\RoomType;
+use App\Models\SentEmail;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -268,4 +269,51 @@ test('owner can upload and replace a picture when creating and updating a room t
     $this->get(route('pages.room_index'))
         ->assertOk()
         ->assertSee($roomType->thumbnailUrl(), false);
+});
+
+test('sent emails are recorded and rendered in the backend email preview ui', function () {
+    $admin = User::factory()->admin()->create(['email' => 'admin@hotel.test']);
+    $owner = User::factory()->owner()->create(['email' => 'owner@hotel.test']);
+    $customer = User::factory()->create(['email' => 'customer@hotel.test']);
+
+    RoomType::create([
+        'user_id' => $owner->id,
+        'thumbnail' => 'theme/img/room-1.jpg',
+        'price' => 120,
+        'name' => 'Junior Suite',
+        'star' => 5,
+        'accessories' => ['Bed' => '2 Bed'],
+        'description' => 'Suite description.',
+    ]);
+
+    $this->actingAs($customer)
+        ->post(route('pages.booking_store'), [
+            'name' => 'Alice Customer',
+            'email' => 'customer@hotel.test',
+            'checkin' => '2026-12-28',
+            'checkout' => '2026-12-30',
+            'adults' => 2,
+            'children' => 0,
+            'room' => 'Junior Suite',
+        ])
+        ->assertRedirect(route('pages.thank_you'));
+
+    expect(SentEmail::count())->toBe(3);
+
+    $this->actingAs($customer)
+        ->get(route('backend.emails.index'))
+        ->assertForbidden();
+
+    $ownerEmail = SentEmail::where('to', 'owner@hotel.test')->firstOrFail();
+
+    $this->actingAs($owner)
+        ->get(route('backend.emails.index'))
+        ->assertOk()
+        ->assertSee($ownerEmail->subject);
+
+    $this->actingAs($owner)
+        ->get(route('backend.emails.preview', $ownerEmail))
+        ->assertOk()
+        ->assertSee('Approve Booking')
+        ->assertSee('Decline Booking');
 });

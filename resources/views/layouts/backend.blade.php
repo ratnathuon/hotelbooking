@@ -83,6 +83,7 @@
                                 <a href="{{ route('room-types.index') }}" class="nav-item nav-link {{ request()->routeIs('room-types.*') ? 'active' : '' }}">Room Types</a>
                                 <a href="{{ route('rooms.index') }}" class="nav-item nav-link {{ request()->routeIs('rooms.*') ? 'active' : '' }}">Rooms</a>
                                 <a href="{{ route('backend.bookings.index') }}" class="nav-item nav-link {{ request()->routeIs('backend.bookings.*') ? 'active' : '' }}">Bookings</a>
+                                <a href="{{ route('backend.emails.index') }}" class="nav-item nav-link {{ request()->routeIs('backend.emails.*') ? 'active' : '' }}">Emails</a>
                                 @if (auth()->user()?->isAdmin())
                                     <a href="{{ route('users.index') }}" class="nav-item nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">Users &amp; Roles</a>
                                 @endif
